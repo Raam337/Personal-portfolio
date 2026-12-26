@@ -1,0 +1,21 @@
+{
+  "order": 1,
+  "skills": [
+    "Figma",
+    "CSS",
+    "HTML",
+    "ChakraUI",
+    "Netlify"
+  ],
+  "links": {
+    "github": "https://github.com/Raam337/Machinarius",
+    "website": "https://machinariusapp.netlify.app"
+  },
+  "cover": "cover.webp",
+  "images": [
+    "screenshot-1.webp",
+    "screenshot-2.webp",
+    "screenshot-3.webp",
+    "screenshot-4.webp"
+  ]
+}

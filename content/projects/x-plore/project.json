@@ -1,0 +1,19 @@
+{
+  "order": 2,
+  "skills": [
+    "React",
+    "Figma",
+    "JavaScript",
+    "Bootstrap",
+    "HTML",
+    "Firebase"
+  ],
+  "links": {
+    "github": "https://github.com/Raam337/X-plore",
+    "website": "https://xploreapp.netlify.app/"
+  },
+  "cover": "cover.webp",
+  "images": [
+    "screenshot-1.webp"
+  ]
+}

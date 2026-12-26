@@ -1,0 +1,18 @@
+{
+  "order": 5,
+  "skills": [
+    "JavaScript",
+    "HTML",
+    "React",
+    "Tailwind"
+  ],
+  "links": {
+    "github": "https://github.com/Raam337/GameOfLife",
+    "website": "https://raam337.github.io/GameOfLife/"
+  },
+  "cover": "cover.webp",
+  "images": [
+    "screenshot-1.webp",
+    "screenshot-2.webp"
+  ]
+}
