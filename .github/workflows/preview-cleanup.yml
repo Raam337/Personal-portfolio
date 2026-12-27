@@ -1,4 +1,6 @@
 name: Delete preview
+run-name: >-
+  Delete preview of PR #${{ github.event.pull_request.number }}
 
 on:
   pull_request:
