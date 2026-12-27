@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: publish-${{ github.event.pull_request.number }} # waits for a preview that is still being published
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npx --yes wrangler@4.177.0 preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
