@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings. GitHub publishes the site, see `.github/workflows/ci.yml`.
+  "name": "rf-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
+}

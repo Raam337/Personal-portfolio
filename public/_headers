@@ -1,0 +1,3 @@
+# Keeps previews and other workers.dev addresses out of search results, also after launch.
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex

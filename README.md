@@ -32,3 +32,15 @@ This repo is public, including its history: never add a CV, private notes or key
 ## Checks
 
 `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build` also run on every pull request. The build includes the content check.
+
+## Publishing
+
+GitHub publishes to Cloudflare after all checks pass, using `.github/workflows/ci.yml` and `wrangler.jsonc`.
+
+- **A pull request** gets its own preview link, shown on its page under "View deployment". The link is deleted when the pull request closes.
+- **`master`** goes to the site itself. Until launch (issue #20) that is a `workers.dev` address, not rf-dev.site.
+- **By hand:** Actions > CI > Run workflow, on `master`.
+
+Anyone with a preview link can open it. `public/_headers` keeps them out of search results.
+
+It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (permission template "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID`.
