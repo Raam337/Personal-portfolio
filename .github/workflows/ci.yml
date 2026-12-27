@@ -1,4 +1,8 @@
 name: CI
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('PR #{0}: {1}', github.event.pull_request.number, github.event.pull_request.title)
+  || github.event_name == 'push' && 'Publish site after merge'
+  || 'Publish site by hand' }}
 
 on:
   pull_request:
@@ -57,7 +61,9 @@ jobs:
         id: production
         if: github.event_name != 'pull_request'
         run: |
-          npx --yes wrangler@4.177.0 deploy
+          # "Merge pull request #29 from ..." plus its title becomes "#29 The title", shown in Cloudflare's version list.
+          message=$(git log -1 --format='%s %b' | head -n 1 | sed -E 's/^Merge pull request (#[0-9]+) from [^ ]+/\1/' | cut -c 1-100)
+          npx --yes wrangler@4.177.0 deploy --message "$message"
           url=$(jq -r 'select(.type == "deploy") | .targets[0] // empty' "$WRANGLER_OUTPUT_FILE_PATH")
           echo "url=$url" >> "$GITHUB_OUTPUT"
         env:
