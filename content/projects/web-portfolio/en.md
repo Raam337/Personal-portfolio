@@ -1,10 +1,10 @@
 ---
 title: "Web Portfolio"
-summary: "Portfolio website you are currently visiting"
+summary: "The previous version of this website"
 ---
 
-This Angular based project is  my central project, as it provides description about me and showcases the list of my projects.
+This is the previous version of my portfolio, built with Angular. It introduced me and showcased my projects.
 
-It features many front-end development skills such as web design, API communication, canva drawing and dynamic rendering. The data for the website is stored in CMS system in order to facilitate updates of the information.
+It used many front-end development skills such as web design, API communication, canvas drawing and dynamic rendering. The website's data was stored in a CMS to make updates easier.
 
-This projects allowed to apply Angular knowledge in practice, learn more in detail about css animations and find a lot of creative design ideas that can be implemented in the web design.
+This project let me apply my Angular knowledge in practice, learn more about CSS animations and find many creative ideas for web design.

@@ -2,9 +2,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { z } from "zod";
+import { defaultLocale, locales } from "../i18n/locales";
 import {
-  defaultLocale,
-  locales,
   projectSchema,
   projectTextSchema,
   skillsSchema,
@@ -59,9 +58,11 @@ export function loadContent(root = process.cwd()): Content {
   const slugs = existsSync(projectsDir)
     ? readdirSync(projectsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
     : [];
+  if (!slugs.length) errors.push("content/projects: no projects found");
 
   for (const { name: slug } of slugs) {
     const dir = `content/projects/${slug}`;
+    if (!/^[a-z0-9-]+$/.test(slug)) errors.push(`${dir}: folder name may only use a-z, 0-9 and -`);
     const data = read(`${dir}/project.json`, projectSchema, JSON.parse);
     const text: Project["text"] = {};
 
@@ -90,6 +91,8 @@ export function loadContent(root = process.cwd()): Content {
     for (const skill of data.skills) {
       if (!skillNames.has(skill)) errors.push(`${dir}/project.json: skill "${skill}" is not in content/skills.json`);
     }
+    const sameOrder = projects.find((project) => project.order === data.order);
+    if (sameOrder) errors.push(`${dir}/project.json: order ${data.order} is already used by ${sameOrder.slug}`);
     projects.push({ slug, ...data, text });
   }
 

@@ -1,8 +1,5 @@
 import { z } from "zod";
-
-export const locales = ["en", "lv"] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+import type { Locale } from "../i18n/locales";
 
 const imageFile = z.string().regex(/^[a-z0-9-]+\.webp$/, "must be a .webp file name, such as cover.webp");
 const webLink = z.url({ protocol: /^https$/, error: "must be a full https:// link" });
@@ -25,7 +22,7 @@ export const skillsSchema = z.array(
     name: z.string().trim().min(1),
     group: z.enum(["front", "back", "tools", "extra"]),
     priority: z.int().optional(),
-    icon: z.string(),
+    icon: z.string().regex(/^[a-z0-9-]+\.(webp|svg)$/, "must be a .webp or .svg file name, such as react.webp"),
   }),
 );
 
