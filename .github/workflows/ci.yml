@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [master]
+  workflow_dispatch: # the manual deploy button
 
 permissions:
   contents: read
@@ -16,10 +17,50 @@ jobs:
       matrix:
         task: [lint, typecheck, test, build]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.task }}
+
+  # Pull requests get their own preview link. `master` goes to the real site.
+  publish:
+    needs: check
+    # Pull requests from forks cannot read the Cloudflare secrets, so they get no preview.
+    if: github.ref == 'refs/heads/master' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency: publish-${{ github.event.pull_request.number || 'production' }}
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      url: ${{ steps.preview.outputs.url || steps.production.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish preview
+        id: preview
+        if: github.event_name == 'pull_request'
+        run: |
+          result=$(npx --yes wrangler@4.177.0 preview --name "pr-${{ github.event.pull_request.number }}" --json)
+          url=$(jq -er '.preview.urls[0]' <<< "$result")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Publish site
+        id: production
+        if: github.event_name != 'pull_request'
+        run: |
+          npx --yes wrangler@4.177.0 deploy
+          url=$(jq -r 'select(.type == "deploy") | .targets[0] // empty' "$WRANGLER_OUTPUT_FILE_PATH")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          WRANGLER_OUTPUT_FILE_PATH: wrangler-output.json
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
