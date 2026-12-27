@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
+import { defaultLocale, type Locale } from "../i18n/locales";
 import { loadContent } from "./load";
-import { defaultLocale, type Locale } from "./schema";
 
 const getContent = cache(() => {
   const content = loadContent();

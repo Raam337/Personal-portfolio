@@ -1,6 +1,6 @@
 import { loadContent } from "../src/lib/content/load";
 
-// `--strict` also fails on missing translations. Use it once Latvian is complete.
+// `--strict` also fails on missing translations. `npm run build` uses it.
 const strict = process.argv.includes("--strict");
 const { projects, skills, errors, missing } = loadContent();
 
