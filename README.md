@@ -1,42 +1,28 @@
-# My Portfolio Website
+# Personal portfolio
 
-This project serves as the central hub to showcase information about me and my work. Built using Angular, it highlights my front-end development skills and provides a comprehensive view of my projects and abilities.
+Source of [rf-dev.site](https://rf-dev.site), being rebuilt with Next.js, TypeScript and Tailwind CSS as a static site.
+Progress is tracked in [issue #9](https://github.com/Raam337/Personal-portfolio/issues/9).
+The live site is still the Angular version, served from the `gh-pages` branch.
 
-## Features
+## Run it
 
-- **About Me:** Detailed description about me and my professional background.
-- **Project Showcase:** A list of my projects with descriptions and visuals.
-- **Dynamic Rendering:** Dynamic updates of content for an engaging user experience.
-- **Canvas Drawing:** Creative visual elements rendered on a canvas.
-- **API Communication:** Fetches and displays data seamlessly from a CMS system.
-- **CMS Integration:** Contentful CMS used for easy updates of website information.
-- **CSS Animations:** Smooth and visually appealing animations for enhanced user experience.
+1. `npm install`
+2. `npm run dev`, then open http://localhost:3000
 
-## Technologies Used
+`npm run build` writes the finished site to `out/`.
 
-- **Angular:** Framework for building the application's architecture.
-- **Tailwind CSS:** To design responsive and modern layouts.
-- **Contentful:** CMS platform for managing and updating content.
-- **CSS:** For styling and animations.
+## Edit the content
 
-## Learning Outcomes
+This repo is public, including its history: never add a CV, private notes or keys.
 
-This project allowed me to:
+- **A project:** `content/projects/<name>/`
+  - `en.md` and `lv.md`: title, summary and description. English is shown while `lv.md` is missing.
+  - `project.json`: order, skills, links and image names
+  - images, as `.webp` files. The folder name becomes the page address.
+- **Skills:** `content/skills.json`, with icons in `public/skills/`
 
-1. Apply and deepen my knowledge of Angular in a real-world application.
-2. Explore advanced CSS animation techniques to enhance user interaction.
-3. Experiment with creative design ideas for web interfaces.
-4. Understand the integration of CMS for dynamic content management.
+`npm run check:content` lists mistakes and missing translations.
 
-## Website
+## Checks
 
-Visit [RF-DEV](https://rf-dev.site) to view deployed version.
-
-## License
-
-This project is open-source and available under the [MIT License](LICENSE).
-
----
-
-Feedback appreciated!
-
+`npm run lint`, `npm run typecheck`, `npm run check:content` and `npm run build` also run on every pull request.

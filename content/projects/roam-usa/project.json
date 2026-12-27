@@ -1,0 +1,20 @@
+{
+  "order": 4,
+  "skills": [
+    "jQuery",
+    "JavaScript",
+    "Bootstrap",
+    "CSS",
+    "HTML"
+  ],
+  "links": {
+    "github": "https://github.com/iamdanjoyce/Project-DSB",
+    "website": "https://iamdanjoyce.github.io/Project-DSB/"
+  },
+  "cover": "cover.webp",
+  "images": [
+    "screenshot-1.webp",
+    "screenshot-2.webp",
+    "screenshot-3.webp"
+  ]
+}

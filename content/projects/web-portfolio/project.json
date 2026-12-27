@@ -1,0 +1,20 @@
+{
+  "order": 3,
+  "skills": [
+    "Angular",
+    "Contentful",
+    "CSS",
+    "GitHub",
+    "Tailwind"
+  ],
+  "links": {
+    "github": "https://github.com/Raam337/Personal-portfolio",
+    "website": "https://rf-dev.site"
+  },
+  "cover": "cover.webp",
+  "images": [
+    "screenshot-1.webp",
+    "screenshot-2.webp",
+    "screenshot-3.webp"
+  ]
+}
